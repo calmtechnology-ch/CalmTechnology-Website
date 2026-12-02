@@ -1,0 +1,14 @@
+{
+  "id": "cores3-rulebot",
+  "name": "CoreS3-RuleBot",
+  "description_fr": "Moteur de dialogue local, modulaire et déterministe en C++17 pour M5Stack CoreS3 (ESP32-S3), sans LLM, sans API cloud et sans modèle neuronal à l'exécution.",
+  "description_en": "Local, modular, deterministic C++17 dialogue engine for M5Stack CoreS3 (ESP32-S3), with no LLM, no cloud API, and no neural model at runtime.",
+  "category": "experiments",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++17", "CMake", "Python"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

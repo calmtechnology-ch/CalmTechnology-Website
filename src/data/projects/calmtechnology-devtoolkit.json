@@ -1,0 +1,14 @@
+{
+  "id": "calmtechnology-devtoolkit",
+  "name": "CalmTechnology-DevToolkit",
+  "description_fr": "Cadre méthodologique pour une ingénierie logicielle disciplinée, fondée sur des preuves et assistée par IA.",
+  "description_en": "Methodological framework for disciplined, evidence-based, AI-assisted software engineering.",
+  "category": "tools",
+  "hardware": [],
+  "technologies": ["Markdown", "Engineering Methodology"],
+  "version": "0.1.0.1",
+  "status": "unknown",
+  "githubUrl": "https://github.com/calmtechnology-ch/CalmTechnology-DevToolkit",
+  "image": null,
+  "public": true
+}

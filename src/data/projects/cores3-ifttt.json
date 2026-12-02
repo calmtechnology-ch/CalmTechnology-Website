@@ -1,0 +1,14 @@
+{
+  "id": "cores3-ifttt",
+  "name": "CoreS3-IFTTT",
+  "description_fr": "Application autonome pour M5Stack CoreS3 (ESP32-S3) permettant de déclencher directement des automatisations personnalisées via IFTTT Webhooks en HTTPS avec validation TLS active.",
+  "description_en": "Standalone application for M5Stack CoreS3 (ESP32-S3) that directly triggers custom automations via IFTTT Webhooks over HTTPS with active TLS validation.",
+  "category": "applications",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++", "PlatformIO", "Arduino", "LVGL", "M5Unified", "HTTPS / TLS"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

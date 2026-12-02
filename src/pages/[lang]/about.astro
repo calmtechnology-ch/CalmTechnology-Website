@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTranslations, LOCALES, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getTranslations(locale);
+---
+
+<BaseLayout title={t.about.title} description={t.about.description} locale={locale}>
+  <section class="page-header">
+    <div class="container">
+      <div class="eyebrow">{t.nav.about}</div>
+      <h1>{t.about.title}</h1>
+      <p>{t.about.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <h2>{t.about.missionTitle}</h2>
+        {t.about.missionBody.map((paragraph) => <p>{paragraph}</p>)}
+
+        <h2 style="margin-top: 2rem;">{t.about.focusTitle}</h2>
+        <ul class="check-list">
+          {t.about.focusItems.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2 style="margin-top: 2rem;">{t.about.principlesTitle}</h2>
+        <p>{t.about.principlesBody}</p>
+      </div>
+
+      <aside class="card">
+        <h3>{t.about.githubTitle}</h3>
+        <p style="font-size: 0.92rem;">{t.about.githubBody}</p>
+        <a
+          class="btn btn-primary"
+          href="https://github.com/calmtechnology-ch"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="justify-content: center;"
+        >
+          {t.about.githubCta}
+        </a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

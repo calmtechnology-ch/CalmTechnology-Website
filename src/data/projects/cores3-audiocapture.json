@@ -1,0 +1,14 @@
+{
+  "id": "cores3-audiocapture",
+  "name": "CoreS3-AudioCapture",
+  "description_fr": "Bibliothèque autonome hors ligne pour M5Stack CoreS3 assurant la capture audio, le Push-to-Talk en deux clics, la validation locale de la parole (VAD), la gestion de tampons PSRAM et l'encodage WAV sans copie.",
+  "description_en": "Standalone offline library for M5Stack CoreS3 providing audio capture, two-click PTT, local speech validation (VAD), PSRAM buffer management, and zero-copy WAV encoding.",
+  "category": "libraries",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++", "Arduino", "PSRAM", "WAV"],
+  "version": "0.1.0",
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

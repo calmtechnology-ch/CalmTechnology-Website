@@ -1,0 +1,14 @@
+{
+  "id": "atoms3r-audiotest",
+  "name": "AtomS3R-AudioTest",
+  "description_fr": "Expérimentation audio CalmTechnology sur M5Stack AtomS3R. Les détails techniques, la version et la documentation publique ne sont pas encore vérifiés.",
+  "description_en": "CalmTechnology audio experiment for M5Stack AtomS3R. Technical details, version, and public documentation are not yet verified.",
+  "category": "experiments",
+  "hardware": ["M5Stack AtomS3R"],
+  "technologies": [],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { CATEGORY_KEYS, getTranslations, localizedPath, type Locale, type ProjectCategory } from '../i18n/ui';
+import { getPublicProjectsByCategory } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  category: ProjectCategory;
+}
+
+const { locale, category } = Astro.props;
+const t = getTranslations(locale);
+const meta = t.categories[category];
+const projects = await getPublicProjectsByCategory(category);
+const countLabel = projects.length === 1 ? t.projects.countSingle : t.projects.countPlural;
+---
+
+<BaseLayout title={meta.title} description={meta.description} locale={locale}>
+  <section class="page-header">
+    <div class="container">
+      <div class="eyebrow">
+        {t.nav.projects} / {meta.short} — {projects.length} {countLabel}
+      </div>
+      <h1>{meta.title}</h1>
+      <p>{meta.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="filter-bar" aria-label={t.projects.filterByCategory}>
+        <a class="filter-pill" href={localizedPath(locale, 'projects')}>
+          {t.projects.allCategories}
+        </a>
+        {CATEGORY_KEYS.map((key) => (
+          <a
+            class={`filter-pill ${key === category ? 'is-active' : ''}`}
+            href={localizedPath(locale, key)}
+            aria-current={key === category ? 'page' : undefined}
+          >
+            {t.categories[key].short}
+          </a>
+        ))}
+      </nav>
+
+      {projects.length > 0 ? (
+        <div class="grid-3">
+          {projects.map((project) => (
+            <ProjectCard project={project} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">{t.projects.emptyCategory}</div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

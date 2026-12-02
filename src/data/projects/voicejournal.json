@@ -1,0 +1,14 @@
+{
+  "id": "voicejournal",
+  "name": "VoiceJournal",
+  "description_fr": "Carnet de laboratoire vocal intelligent pour M5Stack CoreS3 (ESP32-S3) développé en C++17 et basé sur VoiceKit et Google Gemini Live.",
+  "description_en": "Smart voice lab notebook for M5Stack CoreS3 (ESP32-S3) written in C++17 and built on VoiceKit and Google Gemini Live.",
+  "category": "applications",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++17", "PlatformIO", "Arduino", "LVGL", "M5Unified", "VoiceKit"],
+  "version": "0.1.0",
+  "status": "unknown",
+  "githubUrl": "https://github.com/calmtechnology-ch/VoiceJournal",
+  "image": null,
+  "public": true
+}

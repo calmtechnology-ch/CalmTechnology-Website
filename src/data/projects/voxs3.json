@@ -1,0 +1,14 @@
+{
+  "id": "voxs3",
+  "name": "VoxS3",
+  "description_fr": "Application embarquée pour M5Stack CoreS3 (ESP32-S3) permettant de dicter des notes vocales, de les transmettre au serveur VoxS3 pour transcription et classification, et de consulter le journal des notes.",
+  "description_en": "Embedded application for M5Stack CoreS3 (ESP32-S3) to dictate voice notes, send them to the VoxS3 server for transcription and classification, and browse the note journal.",
+  "category": "applications",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++", "PlatformIO", "Arduino", "LVGL", "M5Unified"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

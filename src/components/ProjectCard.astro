@@ -1,0 +1,83 @@
+---
+import { getTranslations, type Locale } from '../i18n/ui';
+import type { ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const { data } = project;
+const t = getTranslations(locale);
+
+const description = locale === 'fr' ? data.description_fr : data.description_en;
+const categoryLabel = t.categories[data.category].short;
+const statusLabel = t.projects.statusLabels[data.status];
+const statusClass = `badge-status-${data.status}`;
+---
+
+<article class="card">
+  {data.image && (
+    <img class="project-card-image" src={data.image} alt={data.name} loading="lazy" />
+  )}
+
+  <div class="project-card-header">
+    <h3 class="project-card-title">{data.name}</h3>
+    <span class={`badge ${statusClass}`}>{statusLabel}</span>
+  </div>
+
+  <div class="badge-list" style="margin-bottom: 0.75rem;">
+    <span class="badge badge-category">{categoryLabel}</span>
+    {data.version && <span class="badge">v{data.version}</span>}
+  </div>
+
+  <p class="project-card-desc">{description}</p>
+
+  <div class="project-meta">
+    {data.hardware.length > 0 && (
+      <div class="meta-row">
+        <span class="meta-label">{t.projects.hardware}</span>
+        <div class="badge-list">
+          {data.hardware.map((hw) => <span class="badge">{hw}</span>)}
+        </div>
+      </div>
+    )}
+
+    {data.technologies.length > 0 && (
+      <div class="meta-row">
+        <span class="meta-label">{t.projects.technologies}</span>
+        <div class="badge-list">
+          {data.technologies.map((tech) => <span class="badge">{tech}</span>)}
+        </div>
+      </div>
+    )}
+
+    <div class="meta-row">
+      <span class="meta-label">{t.projects.version}</span>
+      {data.version ? (
+        <span class="meta-value">{data.version}</span>
+      ) : (
+        <span class="meta-muted">{t.projects.unspecified}</span>
+      )}
+    </div>
+  </div>
+
+  <div class="project-card-footer">
+    {data.githubUrl ? (
+      <a
+        class="project-repo-link"
+        href={data.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
+        </svg>
+        <span>{t.projects.viewOnGithub}</span>
+      </a>
+    ) : (
+      <span class="meta-muted">{t.projects.repoUnavailable}</span>
+    )}
+  </div>
+</article>

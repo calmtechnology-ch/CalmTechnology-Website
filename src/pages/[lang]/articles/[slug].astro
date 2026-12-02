@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDate, getOtherLocale, getTranslations, localizedPath, type Locale } from '../../../i18n/ui';
+import {
+  findArticleTranslation,
+  getArticleSlug,
+  getPublishedArticles,
+  type ArticleEntry,
+} from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({
+    params: {
+      lang: article.data.lang,
+      slug: getArticleSlug(article),
+    },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const locale = article.data.lang as Locale;
+const otherLocale = getOtherLocale(locale);
+const t = getTranslations(locale);
+
+const { Content } = await render(article);
+const translated = await findArticleTranslation(article, otherLocale);
+const alternateUrl = translated
+  ? localizedPath(otherLocale, `articles/${getArticleSlug(translated)}`)
+  : localizedPath(otherLocale, 'articles');
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  locale={locale}
+  alternateUrl={alternateUrl}
+>
+  <article class="section">
+    <div class="container article-shell">
+      <header class="article-header">
+        <a class="article-back" href={localizedPath(locale, 'articles')}>
+          ← {t.articles.backToArticles}
+        </a>
+
+        <div class="article-card-meta">
+          <time datetime={article.data.date.toISOString()}>
+            {t.articles.publishedOn} {formatDate(article.data.date, locale)}
+          </time>
+          <span>•</span>
+          <span class="badge badge-category">{article.data.category}</span>
+        </div>
+
+        <h1>{article.data.title}</h1>
+        <p style="font-size: 1.06rem;">{article.data.description}</p>
+
+        {article.data.tags.length > 0 && (
+          <div class="badge-list">
+            {article.data.tags.map((tag) => <span class="badge">#{tag}</span>)}
+          </div>
+        )}
+
+        {translated && (
+          <div>
+            <a class="translation-banner" href={alternateUrl}>
+              <span>{t.articles.translationAvailable}:</span>
+              <strong>{t.articles.readTranslation} →</strong>
+            </a>
+          </div>
+        )}
+      </header>
+
+      {article.data.image && (
+        <img
+          class="project-card-image"
+          src={article.data.image}
+          alt={article.data.title}
+          style="margin-bottom: 2rem;"
+        />
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

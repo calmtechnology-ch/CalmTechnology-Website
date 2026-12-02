@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { getTranslations, LOCALES, type Locale } from '../../../i18n/ui';
+import { getPublishedArticles } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = getTranslations(locale);
+const articles = await getPublishedArticles(locale);
+---
+
+<BaseLayout title={t.articles.title} description={t.articles.description} locale={locale}>
+  <section class="page-header">
+    <div class="container">
+      <div class="eyebrow">{t.nav.articles}</div>
+      <h1>{t.articles.title}</h1>
+      <p>{t.articles.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {articles.length > 0 ? (
+        <div class="grid-2">
+          {articles.map((article) => (
+            <ArticleCard article={article} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">{t.articles.empty}</div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

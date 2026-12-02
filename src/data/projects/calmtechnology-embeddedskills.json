@@ -1,0 +1,14 @@
+{
+  "id": "calmtechnology-embeddedskills",
+  "name": "CalmTechnology-EmbeddedSkills",
+  "description_fr": "Collection modulaire de 8 skills techniques pour Antigravity dédiés au développement embarqué Arduino-ESP32, PlatformIO, ESP32/ESP32-S3, M5Stack CoreS3, LVGL 9, FreeRTOS et audio numérique sous Windows 11.",
+  "description_en": "Modular collection of 8 technical Agent Skills for Antigravity focused on Arduino-ESP32, PlatformIO, ESP32/ESP32-S3, M5Stack CoreS3, LVGL 9, FreeRTOS, and digital audio development on Windows 11.",
+  "category": "tools",
+  "hardware": ["ESP32", "ESP32-S3", "M5Stack CoreS3"],
+  "technologies": ["Python", "PowerShell", "PlatformIO", "Arduino-ESP32", "LVGL 9", "FreeRTOS"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

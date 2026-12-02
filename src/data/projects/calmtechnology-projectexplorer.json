@@ -1,0 +1,14 @@
+{
+  "id": "calmtechnology-projectexplorer",
+  "name": "CalmTechnology-ProjectExplorer",
+  "description_fr": "Ensemble de skills Antigravity et de scripts Python (bibliothèque standard uniquement) permettant d'explorer, inventorier, inspecter et rechercher des fonctionnalités dans un catalogue local de projets logiciels.",
+  "description_en": "Set of Antigravity skills and Python standard-library scripts to explore, inventory, inspect, and search features across a local catalog of software projects.",
+  "category": "tools",
+  "hardware": [],
+  "technologies": ["Python", "PowerShell", "JSON"],
+  "version": "0.1.0",
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cores3-envirovoice",
+  "name": "CoreS3-EnviroVoice",
+  "description_fr": "Projet CalmTechnology sur M5Stack CoreS3. Les détails techniques, la version et la documentation publique ne sont pas encore vérifiés.",
+  "description_en": "CalmTechnology project for M5Stack CoreS3. Technical details, version, and public documentation are not yet verified.",
+  "category": "applications",
+  "hardware": ["M5Stack CoreS3"],
+  "technologies": [],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

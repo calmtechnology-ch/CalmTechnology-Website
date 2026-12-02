@@ -1,0 +1,14 @@
+{
+  "id": "cores3-experimenter",
+  "name": "CoreS3-Experimenter",
+  "description_fr": "Application embarquée pour M5Stack CoreS3 (ESP32-S3) permettant de définir une expérience interactive par dialogue vocal en phrases courtes, de valider un résumé puis d'exécuter la règle localement sur l'appareil sans recompilation.",
+  "description_en": "Embedded application for M5Stack CoreS3 (ESP32-S3) to create an interactive experience through short-phrase voice dialogue, confirm a summary, and execute the rule locally on the device without recompilation.",
+  "category": "experiments",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++", "PlatformIO", "Arduino", "LVGL", "M5Unified"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": null,
+  "image": null,
+  "public": true
+}

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations } from '../i18n/ui';
+
+const tFr = getTranslations('fr');
+const tEn = getTranslations('en');
+---
+
+<BaseLayout
+  title="404 — Page introuvable / Page not found"
+  description={tFr.notFound.message}
+  locale="fr"
+  alternateUrl="/en/"
+>
+  <section class="section" style="padding: 5rem 0; text-align: center;">
+    <div class="container" style="max-width: 600px;">
+      <div class="eyebrow">HTTP 404</div>
+      <h1>{tFr.notFound.title} / {tEn.notFound.title}</h1>
+      <p>{tFr.notFound.message}</p>
+      <p>{tEn.notFound.message}</p>
+      <div class="btn-group" style="justify-content: center; margin-top: 1.5rem;">
+        <a class="btn btn-primary" href="/fr/">{tFr.notFound.backFr}</a>
+        <a class="btn btn-secondary" href="/en/">{tEn.notFound.backEn}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+{
+  "id": "voicekit",
+  "name": "VoiceKit",
+  "description_fr": "Bibliothèque vocale C++17 pour M5Stack CoreS3 (ESP32-S3) avec Google Gemini Live et OpenAI Realtime : synthèse vocale (TTS), reconnaissance vocale (STT), conversation temps réel, Push-to-Talk en deux clics, détection d'activité vocale locale (VAD) et prise en charge LVGL 9.",
+  "description_en": "C++17 voice library for M5Stack CoreS3 (ESP32-S3) with Google Gemini Live and OpenAI Realtime: TTS, STT, real-time conversation, 2-click PTT, local VAD, and LVGL 9 support.",
+  "category": "libraries",
+  "hardware": ["M5Stack CoreS3", "ESP32-S3"],
+  "technologies": ["C++17", "Arduino", "LVGL 9", "Google Gemini Live", "OpenAI Realtime"],
+  "version": null,
+  "status": "unknown",
+  "githubUrl": "https://github.com/calmtechnology-ch/VoiceKit",
+  "image": null,
+  "public": true
+}

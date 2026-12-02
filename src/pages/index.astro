@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CalmTechnology</title>
+    <meta http-equiv="refresh" content="0;url=/fr/" />
+    <link rel="canonical" href="https://calmtechnology-ch.github.io/fr/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        const saved = (() => {
+          try {
+            return localStorage.getItem('ct-theme');
+          } catch {
+            return null;
+          }
+        })();
+        const dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="container" style="padding: 5rem 1.25rem; text-align: center;">
+      <h1>CalmTechnology</h1>
+      <p style="margin-bottom: 1.5rem;">
+        Redirection vers la version française… / Redirecting to the French edition…
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a class="btn btn-primary" href="/fr/">Français</a>
+        <a class="btn btn-secondary" href="/en/">English</a>
+      </div>
+    </main>
+  </body>
+</html>

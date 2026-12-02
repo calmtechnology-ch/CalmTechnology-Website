@@ -1,0 +1,46 @@
+---
+import { formatDate, getTranslations, localizedPath, type Locale } from '../i18n/ui';
+import { getArticleSlug, type ArticleEntry } from '../lib/content';
+
+interface Props {
+  article: ArticleEntry;
+  locale: Locale;
+}
+
+const { article, locale } = Astro.props;
+const t = getTranslations(locale);
+const slug = getArticleSlug(article);
+const href = localizedPath(locale, `articles/${slug}`);
+---
+
+<article class="card">
+  {article.data.image && (
+    <img class="project-card-image" src={article.data.image} alt={article.data.title} loading="lazy" />
+  )}
+
+  <div class="article-card-meta">
+    <time datetime={article.data.date.toISOString()}>
+      {formatDate(article.data.date, locale)}
+    </time>
+    <span>•</span>
+    <span class="badge badge-category">{article.data.category}</span>
+  </div>
+
+  <h3 class="article-card-title">
+    <a href={href}>{article.data.title}</a>
+  </h3>
+
+  <p class="project-card-desc">{article.data.description}</p>
+
+  {article.data.tags.length > 0 && (
+    <div class="badge-list" style="margin-bottom: 1rem;">
+      {article.data.tags.map((tag) => <span class="badge">#{tag}</span>)}
+    </div>
+  )}
+
+  <div class="project-card-footer">
+    <a class="section-link" href={href}>
+      {t.articles.readMore} →
+    </a>
+  </div>
+</article>
