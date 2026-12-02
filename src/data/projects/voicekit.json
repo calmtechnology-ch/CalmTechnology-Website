@@ -1,14 +1,18 @@
 {
   "id": "voicekit",
   "name": "VoiceKit",
-  "description_fr": "Bibliothèque vocale C++17 pour M5Stack CoreS3 (ESP32-S3) avec Google Gemini Live et OpenAI Realtime : synthèse vocale (TTS), reconnaissance vocale (STT), conversation temps réel, Push-to-Talk en deux clics, détection d'activité vocale locale (VAD) et prise en charge LVGL 9.",
-  "description_en": "C++17 voice library for M5Stack CoreS3 (ESP32-S3) with Google Gemini Live and OpenAI Realtime: TTS, STT, real-time conversation, 2-click PTT, local VAD, and LVGL 9 support.",
+  "description_fr": "Bibliothèque vocale C++17 pour M5Stack CoreS3 (ESP32-S3) avec Google Gemini Live et OpenAI Realtime : synthèse vocale (TTS), reconnaissance vocale (STT), conversation temps réel, Push-to-Talk en deux clics, détection d'activité vocale locale (VAD), registre d'outils locaux et prise en charge LVGL 9.",
+  "description_en": "C++17 voice library for M5Stack CoreS3 (ESP32-S3) with Google Gemini Live and OpenAI Realtime: TTS, STT, real-time conversation, 2-click PTT, local VAD, local tool registry, and LVGL 9 support.",
   "category": "libraries",
   "hardware": ["M5Stack CoreS3", "ESP32-S3"],
-  "technologies": ["C++17", "Arduino", "LVGL 9", "Google Gemini Live", "OpenAI Realtime"],
-  "version": null,
-  "status": "unknown",
+  "technologies": ["C++17", "PlatformIO", "Arduino", "LVGL 9", "M5Unified", "Google Gemini Live", "OpenAI Realtime"],
+  "version": "0.6.7.2",
+  "status": "active",
+  "license": "MIT",
+  "validation_fr": "Tests natifs C++17, compilation PlatformIO des 11 exemples officiels et validation matérielle CoreS3 documentés dans le dépôt.",
+  "validation_en": "Native C++17 tests, PlatformIO build of all 11 official examples, and CoreS3 hardware validation documented in the repository.",
   "githubUrl": "https://github.com/calmtechnology-ch/VoiceKit",
   "image": null,
+  "featured": true,
   "public": true
 }

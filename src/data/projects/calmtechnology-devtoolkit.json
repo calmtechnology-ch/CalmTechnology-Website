@@ -1,14 +1,18 @@
 {
   "id": "calmtechnology-devtoolkit",
   "name": "CalmTechnology-DevToolkit",
-  "description_fr": "Cadre méthodologique pour une ingénierie logicielle disciplinée, fondée sur des preuves et assistée par IA.",
-  "description_en": "Methodological framework for disciplined, evidence-based, AI-assisted software engineering.",
+  "description_fr": "Cadre méthodologique pour une ingénierie logicielle disciplinée, fondée sur des preuves et assistée par IA (8 skills, 7 workflows, 12 modèles, 6 profils techniques et 6 portes qualité).",
+  "description_en": "Methodological framework for disciplined, evidence-based, AI-assisted software engineering (8 skills, 7 workflows, 12 templates, 6 technical profiles, and 6 quality gates).",
   "category": "tools",
   "hardware": [],
-  "technologies": ["Markdown", "Engineering Methodology"],
+  "technologies": ["Markdown", "Engineering Methodology", "Antigravity Skills"],
   "version": "0.1.0.1",
-  "status": "unknown",
+  "status": "active",
+  "license": "MIT",
+  "validation_fr": "Cadre documentaire versionné (QG-01 à QG-06, aucun runtime exécutable).",
+  "validation_en": "Versioned documentation framework (QG-01 through QG-06, no executable runtime).",
   "githubUrl": "https://github.com/calmtechnology-ch/CalmTechnology-DevToolkit",
   "image": null,
+  "featured": false,
   "public": true
 }

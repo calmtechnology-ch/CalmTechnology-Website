@@ -41,6 +41,11 @@ const alternateUrl = translated
   description={article.data.description}
   locale={locale}
   alternateUrl={alternateUrl}
+  hasTranslation={Boolean(translated)}
+  ogType="article"
+  publishedTime={article.data.date.toISOString()}
+  image={article.data.image ?? null}
+  imageAlt={article.data.imageAlt ?? article.data.title}
 >
   <article class="section">
     <div class="container article-shell">
@@ -80,7 +85,7 @@ const alternateUrl = translated
         <img
           class="project-card-image"
           src={article.data.image}
-          alt={article.data.title}
+          alt={article.data.imageAlt ?? article.data.title}
           style="margin-bottom: 2rem;"
         />
       )}

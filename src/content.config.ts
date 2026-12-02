@@ -14,8 +14,12 @@ const projects = defineCollection({
     technologies: z.array(z.string()).default([]),
     version: z.string().nullable().default(null),
     status: z.enum(['active', 'prototype', 'experimental', 'archived', 'unknown']).default('unknown'),
+    license: z.string().nullable().optional().default(null),
+    validation_fr: z.string().nullable().optional().default(null),
+    validation_en: z.string().nullable().optional().default(null),
     githubUrl: z.url().nullable().default(null),
     image: z.string().nullable().optional().default(null),
+    featured: z.boolean().optional().default(false),
     public: z.boolean().default(false),
   }),
 });
@@ -31,6 +35,7 @@ const articles = defineCollection({
     category: z.string().min(1),
     tags: z.array(z.string()).default([]),
     image: z.string().nullable().optional(),
+    imageAlt: z.string().nullable().optional(),
     draft: z.boolean().default(false),
   }),
 });

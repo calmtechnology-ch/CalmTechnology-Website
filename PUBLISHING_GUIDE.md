@@ -1,129 +1,119 @@
-# Guide de publication — CalmTechnology-Website
+# Guide de publication — CalmTechnology-Website (`v0.1.0.1`)
 
-Ce guide explique pas à pas comment faire évoluer le contenu et publier une nouvelle version du site sur **GitHub Pages** (`https://calmtechnology-ch.github.io/`).
+Ce guide explique pas à pas comment faire évoluer le catalogue de projets, préparer des articles bilingues et publier manuellement une nouvelle version sur **GitHub Pages** (`https://calmtechnology-ch.github.io/`).
 
 ---
 
-## 1. Ajouter ou modifier un projet
+## 1. Avertissement de confidentialité (dépôt public)
 
-Aucune modification des composants graphiques n'est nécessaire.
+Le dépôt `https://github.com/calmtechnology-ch/calmtechnology-ch.github.io` est **public** :
 
-1. Créez un fichier JSON dans `src/data/projects/<id-du-projet>.json` (en minuscules avec tirets).
-2. Remplissez les champs suivants :
+- Un article marqué **`draft: true`** reste **visible dans le code source du dépôt GitHub** s'il est commité.
+- Une fiche projet marquée **`"public": false`** reste **visible dans le code source du dépôt GitHub** si elle est commitée.
+- Ces deux indicateurs contrôlent **uniquement la génération du site statique (`dist/`) et du `sitemap.xml`**.
+
+**Ne jamais stocker dans ce dépôt :**
+- Clés API (`AIza...`, `sk-...`, etc.), jetons GitHub ou identifiants.
+- Mots de passe Wi-Fi ou paramètres privés.
+- Documents privés ou brouillons réellement confidentiels.
+- Informations relatives à des projets privés sans autorisation explicite.
+
+Conservez tout contenu confidentiel dans un dossier local en dehors de ce dépôt Git.
+
+---
+
+## 2. Ajouter ou mettre à jour un projet
+
+Aucune modification des composants Astro n'est nécessaire.
+
+1. Créez ou éditez un fichier JSON dans `src/data/projects/<id-du-projet>.json` (minuscules et tirets).
+2. Utilisez la structure suivante :
 
 ```json
 {
-  "id": "mon-nouveau-projet",
-  "name": "MonNouveauProjet",
-  "description_fr": "Description vérifiée en français.",
-  "description_en": "Verified description in English.",
+  "id": "mon-projet",
+  "name": "MonProjet",
+  "description_fr": "Description factuelle vérifiée en français.",
+  "description_en": "Verified factual description in English.",
   "category": "libraries",
   "hardware": ["M5Stack CoreS3", "ESP32-S3"],
   "technologies": ["C++17", "PlatformIO"],
   "version": "0.1.0",
   "status": "active",
-  "githubUrl": "https://github.com/calmtechnology-ch/MonNouveauProjet",
+  "license": "MIT",
+  "validation_fr": "Résumé factuel des tests vérifiés (ou null).",
+  "validation_en": "Factual summary of verified tests (or null).",
+  "githubUrl": "https://github.com/calmtechnology-ch/MonProjet",
   "image": null,
+  "featured": false,
   "public": true
 }
 ```
 
-### Règles importantes
-
+### Règles de rigueur
 - **Catégories autorisées** : `"libraries"`, `"tools"`, `"applications"`, `"experiments"`.
 - **États autorisés** : `"active"`, `"prototype"`, `"experimental"`, `"archived"`, `"unknown"`.
-- **Informations non vérifiées** : mettez `"version": null`, `"status": "unknown"`, `"githubUrl": null`.
-- **Confidentialité** : laissez `"public": false` tant que le projet ne doit pas apparaître sur le site public. Ne renseignez `githubUrl` que pour un dépôt réellement public.
-- **Image facultative** : placez l'image dans `public/images/projects/` et référencez-la via `"/images/projects/mon-image.png"`.
+- **Aucune invention** : si une information n'est pas vérifiable publiquement, laissez `null` (`version`, `license`, `validation_fr`, `validation_en`, `githubUrl`) et `"status": "unknown"`.
+- **Illustrations** : n'utilisez que des images originales ou libres de droits placées dans `public/images/projects/`. N'inventez jamais de captures d'écran.
 
 ---
 
-## 2. Rédiger un nouvel article technique
+## 3. Préparer un nouvel article technique (FR / EN)
 
-1. Créez un fichier Markdown dans `src/content/articles/fr/mon-article.md` (ou `en/` pour l'anglais).
-2. Ajoutez l'en-tête YAML (frontmatter) :
+### Méthode recommandée — Utiliser le skill `calmtechnology-publish`
+Consultez [SKILL_USER_GUIDE.md](SKILL_USER_GUIDE.md) pour préparer l'article (et sa traduction éventuelle) à partir de votre texte source, en mode `draft: true`, avec contrôle automatique des métadonnées et des secrets.
 
-```markdown
----
-title: "Titre de l'article"
-description: "Résumé court affiché dans la carte et les métadonnées."
-date: 2026-12-10
-lang: "fr"
-translationId: "mon-article-2026"
-category: "ESP32"
-tags: ["esp32-s3", "audio", "platformio"]
-draft: true
----
-
-Contenu de l'article en Markdown...
-```
-
-3. **Mode brouillon** : tant que `draft: true` est présent, l'article est visible en local avec `pnpm dev`, mais **automatiquement exclu** du site de production généré par `pnpm build`.
-4. Pour publier l'article, passez simplement `draft: false`.
+### Méthode manuelle — Utiliser les modèles réutilisables
+1. Copiez `templates/article-template-fr.md` vers `src/content/articles/fr/<slug-fr>.md`.
+2. Pour une traduction anglaise, copiez `templates/article-template-en.md` vers `src/content/articles/en/<slug-en>.md` en conservant **exactement le même `translationId`**.
+3. Renseignez `imageAlt` dès que `image` est défini.
+4. N'utilisez pas de titre `#` (H1) dans le corps Markdown : le H1 est généré à partir du champ `title`.
+5. Vérifiez l'article avec le script du skill :
+   ```powershell
+   node .agents/skills/calmtechnology-publish/scripts/check_article.mjs `
+     src/content/articles/fr/<slug-fr>.md `
+     src/content/articles/en/<slug-en>.md
+   ```
+6. Relisez le rendu en local avec `pnpm dev`.
+7. Lorsque le texte est validé, passez `draft: false`.
 
 ---
 
-## 3. Ajouter une traduction d'article
+## 4. Vérifications locales obligatoires avant publication
 
-1. Créez le fichier correspondant dans l'autre dossier de langue, par exemple `src/content/articles/en/my-article.md`.
-2. Utilisez **exactement le même `translationId`** que l'article original :
-
-```markdown
----
-title: "Article Title"
-description: "Short summary shown on the card and meta description."
-date: 2026-12-10
-lang: "en"
-translationId: "mon-article-2026"
-category: "ESP32"
-tags: ["esp32-s3", "audio", "platformio"]
-draft: false
----
-
-English content...
-```
-
-Le lien entre les deux versions (bannière dans l'article + bouton `FR/EN` dans l'en-tête) est créé automatiquement lors du build.
-
----
-
-## 4. Vérifier localement avant publication
-
-Exécutez toujours ces trois vérifications avant de pousser vos changements :
+Avant tout commit ou push, exécutez :
 
 ```powershell
+pnpm install --frozen-lockfile
 pnpm check
 pnpm build
 pnpm preview
 ```
 
 Vérifiez :
-- 0 erreur TypeScript / schéma Zod (`pnpm check`).
-- Build statique réussi (`pnpm build`).
-- Aucun brouillon (`draft: true`) ni projet privé (`"public": false`) dans `dist/`.
+- `pnpm check` : 0 erreur, 0 avertissement.
+- `pnpm build` : génération propre dans `dist/`, présence de `dist/sitemap.xml` et `dist/robots.txt`.
+- Aucun brouillon (`draft: true`) ni projet `"public": false` présent dans `dist/` ou `dist/sitemap.xml`.
+- Aucune donnée confidentielle dans `git status` / `git diff`.
 
 ---
 
-## 5. Publier une nouvelle version sur GitHub Pages
+## 5. Publier manuellement sur GitHub Pages
 
-### Première configuration du dépôt GitHub
-
-1. Créez le dépôt public `calmtechnology-ch.github.io` dans l'organisation `calmtechnology-ch`.
-2. Dans GitHub : **Settings → Pages → Build and deployment → Source**, sélectionnez **GitHub Actions**.
-3. Liez votre dépôt local et poussez la branche `main` (uniquement après validation manuelle) :
+Aucun `git push` n'est jamais exécuté automatiquement. Pour publier une version validée :
 
 ```powershell
-git init
-git branch -M main
+# 1. Inspecter les fichiers modifiés
+git status
+
+# 2. Ajouter les fichiers validés
 git add .
-git commit -m "feat: initial CalmTechnology-Website v0.1.0 foundation"
-git remote add origin https://github.com/calmtechnology-ch/calmtechnology-ch.github.io.git
-git push -u origin main
+
+# 3. Créer un commit explicite
+git commit -m "chore(release): CalmTechnology-Website v0.1.0.1 publication readiness"
+
+# 4. Pousser sur main pour déclencher .github/workflows/deploy.yml
+git push origin main
 ```
 
-### Publications suivantes
-
-1. Mettez à jour `package.json` (champ `version`), `CHANGELOG.md` et le pied de page si nécessaire.
-2. Validez localement avec `pnpm check && pnpm build`.
-3. Effectuez un commit et poussez sur `main` : le workflow `.github/workflows/deploy.yml` construit et déploie automatiquement le site vers `https://calmtechnology-ch.github.io/`.
-4. Vous pouvez aussi déclencher un déploiement manuel depuis l'onglet **Actions → Deploy to GitHub Pages → Run workflow**.
+Le workflow GitHub Actions **Deploy to GitHub Pages** (`withastro/action@v6`) construit et déploie alors le site sur `https://calmtechnology-ch.github.io/`. Vous pouvez aussi déclencher un déploiement manuel depuis **GitHub → Actions → Deploy to GitHub Pages → Run workflow**.

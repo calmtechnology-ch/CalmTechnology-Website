@@ -7,10 +7,26 @@ export type ArticleEntry = CollectionEntry<'articles'>;
 /**
  * Returns only projects explicitly marked `public: true`.
  * Private projects are never exposed on the generated site.
+ * Featured and verified public-repository projects appear first, then alphabetical order.
  */
 export async function getPublicProjects(): Promise<ProjectEntry[]> {
   const all = await getCollection('projects', ({ data }) => data.public === true);
-  return all.sort((a, b) => a.data.name.localeCompare(b.data.name, 'en', { sensitivity: 'base' }));
+  return all.sort((a, b) => {
+    if (a.data.featured !== b.data.featured) {
+      return a.data.featured ? -1 : 1;
+    }
+    const aHasRepo = Boolean(a.data.githubUrl);
+    const bHasRepo = Boolean(b.data.githubUrl);
+    if (aHasRepo !== bHasRepo) {
+      return aHasRepo ? -1 : 1;
+    }
+    return a.data.name.localeCompare(b.data.name, 'en', { sensitivity: 'base' });
+  });
+}
+
+export async function getFeaturedProject(): Promise<ProjectEntry | undefined> {
+  const all = await getPublicProjects();
+  return all.find((entry) => entry.data.featured) ?? all[0];
 }
 
 export async function getPublicProjectsByCategory(category: ProjectCategory): Promise<ProjectEntry[]> {
@@ -37,7 +53,7 @@ export async function getPublishedArticles(locale?: Locale): Promise<ArticleEntr
 }
 
 /**
- * Extracts the clean URL slug from a collection entry id (e.g. "fr/demo-welcome" -> "demo-welcome").
+ * Extracts the clean URL slug from a collection entry id (e.g. "fr/voicekit-intro" -> "voicekit-intro").
  */
 export function getArticleSlug(entry: ArticleEntry): string {
   const parts = entry.id.split('/');

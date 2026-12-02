@@ -1,14 +1,18 @@
 {
   "id": "voicejournal",
   "name": "VoiceJournal",
-  "description_fr": "Carnet de laboratoire vocal intelligent pour M5Stack CoreS3 (ESP32-S3) développé en C++17 et basé sur VoiceKit et Google Gemini Live.",
-  "description_en": "Smart voice lab notebook for M5Stack CoreS3 (ESP32-S3) written in C++17 and built on VoiceKit and Google Gemini Live.",
+  "description_fr": "Carnet de laboratoire vocal embarqué en C++17 pour M5Stack CoreS3 (ESP32-S3), propulsé par VoiceKit (OpenAI Realtime et Google Gemini Live), intégrant un moteur NLU déterministe hors ligne, une mémoire structurée LittleFS et une interface tactile LVGL 9.",
+  "description_en": "Embedded C++17 voice lab notebook for M5Stack CoreS3 (ESP32-S3), powered by VoiceKit (OpenAI Realtime and Google Gemini Live), with an offline deterministic NLU engine, structured LittleFS memory, and an LVGL 9 touch interface.",
   "category": "applications",
   "hardware": ["M5Stack CoreS3", "ESP32-S3"],
-  "technologies": ["C++17", "PlatformIO", "Arduino", "LVGL", "M5Unified", "VoiceKit"],
-  "version": "0.1.0",
-  "status": "unknown",
+  "technologies": ["C++17", "PlatformIO", "Arduino", "LVGL 9", "M5Unified", "LittleFS", "VoiceKit"],
+  "version": "0.3.0",
+  "status": "active",
+  "license": "MIT",
+  "validation_fr": "646 tests unitaires natifs C++17 réussis, 21/21 cas benchmark sur simulateur PC et empreinte mémoire ESP32-S3 mesurée.",
+  "validation_en": "646 native C++17 unit tests passing, 21/21 PC simulator benchmark cases passing, and measured ESP32-S3 memory footprint.",
   "githubUrl": "https://github.com/calmtechnology-ch/VoiceJournal",
   "image": null,
+  "featured": false,
   "public": true
 }

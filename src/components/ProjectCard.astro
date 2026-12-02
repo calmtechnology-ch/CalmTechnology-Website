@@ -12,12 +12,13 @@ const { data } = project;
 const t = getTranslations(locale);
 
 const description = locale === 'fr' ? data.description_fr : data.description_en;
+const validation = locale === 'fr' ? data.validation_fr : data.validation_en;
 const categoryLabel = t.categories[data.category].short;
 const statusLabel = t.projects.statusLabels[data.status];
 const statusClass = `badge-status-${data.status}`;
 ---
 
-<article class="card">
+<article class={`card project-card ${data.featured ? 'project-card-featured' : ''}`}>
   {data.image && (
     <img class="project-card-image" src={data.image} alt={data.name} loading="lazy" />
   )}
@@ -27,9 +28,14 @@ const statusClass = `badge-status-${data.status}`;
     <span class={`badge ${statusClass}`}>{statusLabel}</span>
   </div>
 
-  <div class="badge-list" style="margin-bottom: 0.75rem;">
+  <div class="badge-list project-card-badges">
     <span class="badge badge-category">{categoryLabel}</span>
-    {data.version && <span class="badge">v{data.version}</span>}
+    {data.version ? (
+      <span class="badge badge-version">v{data.version}</span>
+    ) : (
+      <span class="badge badge-muted">{t.projects.version}: {t.projects.unspecified}</span>
+    )}
+    {data.license && <span class="badge">{data.license}</span>}
   </div>
 
   <p class="project-card-desc">{description}</p>
@@ -53,14 +59,12 @@ const statusClass = `badge-status-${data.status}`;
       </div>
     )}
 
-    <div class="meta-row">
-      <span class="meta-label">{t.projects.version}</span>
-      {data.version ? (
-        <span class="meta-value">{data.version}</span>
-      ) : (
-        <span class="meta-muted">{t.projects.unspecified}</span>
-      )}
-    </div>
+    {validation && (
+      <div class="meta-row meta-row-validation">
+        <span class="meta-label">{t.projects.validation}</span>
+        <span class="meta-note">{validation}</span>
+      </div>
+    )}
   </div>
 
   <div class="project-card-footer">

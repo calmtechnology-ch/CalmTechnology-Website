@@ -11,18 +11,19 @@ const { article, locale } = Astro.props;
 const t = getTranslations(locale);
 const slug = getArticleSlug(article);
 const href = localizedPath(locale, `articles/${slug}`);
+const imageAlt = article.data.imageAlt ?? article.data.title;
 ---
 
-<article class="card">
+<article class="card article-card">
   {article.data.image && (
-    <img class="project-card-image" src={article.data.image} alt={article.data.title} loading="lazy" />
+    <img class="project-card-image" src={article.data.image} alt={imageAlt} loading="lazy" />
   )}
 
   <div class="article-card-meta">
     <time datetime={article.data.date.toISOString()}>
       {formatDate(article.data.date, locale)}
     </time>
-    <span>•</span>
+    <span aria-hidden="true">•</span>
     <span class="badge badge-category">{article.data.category}</span>
   </div>
 
@@ -33,7 +34,7 @@ const href = localizedPath(locale, `articles/${slug}`);
   <p class="project-card-desc">{article.data.description}</p>
 
   {article.data.tags.length > 0 && (
-    <div class="badge-list" style="margin-bottom: 1rem;">
+    <div class="badge-list article-card-tags">
       {article.data.tags.map((tag) => <span class="badge">#{tag}</span>)}
     </div>
   )}

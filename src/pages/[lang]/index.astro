@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { CATEGORY_KEYS, getTranslations, LOCALES, localizedPath, type Locale } from '../../i18n/ui';
-import { getPublicProjects, getPublishedArticles } from '../../lib/content';
+import { getFeaturedProject, getPublicProjects, getPublishedArticles } from '../../lib/content';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -13,12 +13,26 @@ const locale = Astro.params.lang as Locale;
 const t = getTranslations(locale);
 
 const allProjects = await getPublicProjects();
-const featuredProjects = allProjects.slice(0, 6);
-const latestArticles = (await getPublishedArticles(locale)).slice(0, 2);
+const spotlight = await getFeaturedProject();
+const featuredProjects = allProjects
+  .filter((p) => !spotlight || p.data.id !== spotlight.data.id)
+  .slice(0, 6);
+const latestArticles = (await getPublishedArticles(locale)).slice(0, 4);
 
 const categoryCounts = Object.fromEntries(
   CATEGORY_KEYS.map((key) => [key, allProjects.filter((p) => p.data.category === key).length]),
 );
+
+const spotlightDesc = spotlight
+  ? locale === 'fr'
+    ? spotlight.data.description_fr
+    : spotlight.data.description_en
+  : '';
+const spotlightValidation = spotlight
+  ? locale === 'fr'
+    ? spotlight.data.validation_fr
+    : spotlight.data.validation_en
+  : null;
 ---
 
 <BaseLayout title={t.siteName} description={t.home.lead} locale={locale}>
@@ -46,7 +60,73 @@ const categoryCounts = Object.fromEntries(
     </div>
   </section>
 
-  <section class="section">
+  {spotlight && (
+    <section class="section">
+      <div class="container">
+        <div class="spotlight-card">
+          <div class="spotlight-body">
+            <div class="eyebrow">{t.home.spotlightEyebrow}</div>
+            <div class="spotlight-title-row">
+              <h2>{spotlight.data.name}</h2>
+              <div class="badge-list">
+                <span class={`badge badge-status-${spotlight.data.status}`}>
+                  {t.projects.statusLabels[spotlight.data.status]}
+                </span>
+                {spotlight.data.version && (
+                  <span class="badge badge-version">v{spotlight.data.version}</span>
+                )}
+                {spotlight.data.license && (
+                  <span class="badge">{spotlight.data.license}</span>
+                )}
+              </div>
+            </div>
+            <p class="spotlight-desc">{spotlightDesc}</p>
+            {spotlightValidation && (
+              <p class="spotlight-validation">
+                <strong>{t.projects.validation} :</strong> {spotlightValidation}
+              </p>
+            )}
+            <div class="btn-group">
+              {spotlight.data.githubUrl && (
+                <a
+                  class="btn btn-primary"
+                  href={spotlight.data.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.projects.viewOnGithub} →
+                </a>
+              )}
+              <a class="btn btn-secondary" href={localizedPath(locale, spotlight.data.category)}>
+                {t.home.spotlightLibrariesCta}
+              </a>
+            </div>
+          </div>
+
+          <aside class="spotlight-specs">
+            {spotlight.data.hardware.length > 0 && (
+              <div class="spotlight-spec-block">
+                <div class="meta-label">{t.projects.hardware}</div>
+                <div class="badge-list">
+                  {spotlight.data.hardware.map((hw) => <span class="badge">{hw}</span>)}
+                </div>
+              </div>
+            )}
+            {spotlight.data.technologies.length > 0 && (
+              <div class="spotlight-spec-block">
+                <div class="meta-label">{t.projects.technologies}</div>
+                <div class="badge-list">
+                  {spotlight.data.technologies.map((tech) => <span class="badge">{tech}</span>)}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-alt">
     <div class="container">
       <div class="section-header">
         <div>
@@ -63,7 +143,7 @@ const categoryCounts = Object.fromEntries(
             <a class="card domain-card" href={localizedPath(locale, key)}>
               <div class="domain-count">{count} {unit}</div>
               <h3>{t.categories[key].title}</h3>
-              <p style="font-size: 0.9rem; margin-bottom: 0;">{t.categories[key].description}</p>
+              <p class="domain-desc">{t.categories[key].description}</p>
             </a>
           );
         })}
@@ -71,7 +151,7 @@ const categoryCounts = Object.fromEntries(
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="container">
       <div class="section-header">
         <h2>{t.home.featuredProjects}</h2>
@@ -88,7 +168,7 @@ const categoryCounts = Object.fromEntries(
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
       <div class="section-header">
         <h2>{t.home.latestArticles}</h2>
